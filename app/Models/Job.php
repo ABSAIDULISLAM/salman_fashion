@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Job extends Model
+{
+    use HasFactory;
+    protected $guarded = [];
+    public function order(){
+        return $this->belongsTo(Order::class);
+    }
+
+    public function job_size(){
+        return $this->hasMany(Job_size::class);
+    }
+
+    public function orderDetails(){
+        return $this->belongsTo(OrderDetails::class,'order_detail_id');
+    }
+}
